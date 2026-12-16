@@ -10,7 +10,14 @@ window.STEMAPP = {
 
   gasten: ['Evy', 'Lowie', 'Soraya', 'Meganck', 'Emelie', 'Kints'],
   aantalWinnaars: 2,
-  punten: [5, 4, 3, 2, 1], // plaats 1 tot 5; lagere plaatsen krijgen 0
+  punten: [5, 4, 3, 2, 1], // elke gast kiest een top 5: plaats 1 tot 5
+
+  // De volgorde van de categorieën op het stemscherm.
+  categorieen: [
+    { cat: 'Vlees', titel: 'Vlees' },
+    { cat: 'Stoofpotje', titel: 'Stoofpotjes' },
+    { cat: 'Vis', titel: 'Vis' }
+  ],
 
   gerechten: [
     { id: 'v1', cat: 'Vis', naam: "Gebakken zalm met kruidenkorst dugléré" },

@@ -43,6 +43,22 @@ window.STEMAPP_GRAPPEN = {
     s10: 'Boeuf bourguignon. Oh là là, un connaisseur.'
   },
 
+  // De pop-up wanneer een gast zijn flop kiest: het gerecht dat hij absoluut niet wil.
+  // Vis als flop krijgt lof. Vlees of een stoofpotje als flop krijgt plagerij.
+  // Per categorie kiest de app willekeurig één van de teksten.
+  flop: {
+    Vis: { kop: 'Vis als flop. Goed zo!', teksten: ['Eindelijk iemand met gezond verstand.', 'Weg met de vis. De chef knikt goedkeurend.', 'Geen vis voor u. Zo kennen we u.'] },
+    Vlees: { kop: 'Amai, vlees als flop?', teksten: ['Dat arme gerecht heeft u niets misdaan.', 'De slager leest mee, hé.', 'Ge moogt het zeggen, maar we noteren het.'] },
+    Stoofpotje: { kop: 'Een stoofpotje als flop?', teksten: ['Een stoofpotje afwijzen op oudejaar. Koud hart.', 'De bomma is in haar eer gekrenkt.', 'Daar is uren op geroerd, hé.'] }
+  },
+  // Een eigen flop-tekst voor één gerecht gaat voor op de tekst van de categorie.
+  flopGerecht: {
+    m13: 'Koude groenten als flop. Begrijpelijk, we zeggen niets.',
+    s6: 'Tegen balletjes stemmen. Wie doet nu zoiets?',
+    s9: 'Bang van kalfszwezerik? Toegegeven, het klinkt eng.'
+  },
+
+  // Combinaties verschijnen als korte melding onderaan, zonder knop.
   combos: [
     { sleutel: 'noordzee', cat: 'Vis', min: 4, kop: 'Ahoi, kapitein', tekst: 'Heel de Noordzee zit in uw top 5. Moeten we iemand bellen?' },
     { sleutel: 'stoof5', cat: 'Stoofpotje', min: 5, kop: 'Vijf stoofpotjes', tekst: 'Gezelligheid kent geen tijd. Schoon.' },
