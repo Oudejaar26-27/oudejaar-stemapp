@@ -47,7 +47,7 @@ window.STEMAPP_GRAPPEN = {
   // Vis als flop krijgt lof. Vlees of een stoofpotje als flop krijgt plagerij.
   // Per categorie kiest de app willekeurig één van de teksten.
   flop: {
-    Vis: { kop: 'Vis als flop. Goed zo!', teksten: ['Eindelijk iemand met gezond verstand.', 'Weg met de vis. De chef knikt goedkeurend.', 'Geen vis voor u. Zo kennen we u.'] },
+    Vis: { kop: 'Geen vis, goed zo!', teksten: ['Eindelijk iemand met gezond verstand.', 'Weg met de vis. De chef knikt goedkeurend.', 'Zo kennen we u.'] },
     Vlees: { kop: 'Amai, vlees als flop?', teksten: ['Dat arme gerecht heeft u niets misdaan.', 'De slager leest mee, hé.', 'Ge moogt het zeggen, maar we noteren het.'] },
     Stoofpotje: { kop: 'Een stoofpotje als flop?', teksten: ['Een stoofpotje afwijzen op oudejaar. Koud hart.', 'De bomma is in haar eer gekrenkt.', 'Daar is uren op geroerd, hé.'] }
   },
