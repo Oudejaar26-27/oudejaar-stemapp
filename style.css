@@ -1,0 +1,147 @@
+:root {
+  --rood: #7A0C16; --rood-d: #5E0A12; --groen: #0F3B24; --goud: #FFD15C;
+  --room: #FFF6DF; --tekst: #FFF4D6; --bordeaux: #8A1A22; --donker: #3A0508;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; overflow-x: hidden;
+  background: var(--rood) radial-gradient(rgba(255,255,255,.16) 2px, transparent 3px) 0 0 / 34px 34px;
+  color: var(--tekst); font-family: Nunito, system-ui, sans-serif; font-size: 16px; line-height: 1.4;
+}
+button { font-family: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.app { position: relative; max-width: 480px; margin: 0 auto; padding: 0 16px 28px; }
+h1, h2, .sier { font-family: 'Mountains of Christmas', cursive; font-weight: 700; color: var(--goud); line-height: 1.1; margin: 0; }
+h1 { font-size: 44px; text-align: center; }
+h2 { font-size: 30px; }
+p { margin: 0; }
+.midden { text-align: center; }
+.klein { font-size: 13px; }
+.kop { font-weight: 800; letter-spacing: 2px; font-size: 13px; text-transform: uppercase; }
+.blok { display: flex; flex-direction: column; gap: 16px; }
+.laden { text-align: center; padding: 60px 0; font-weight: 700; }
+
+/* ---------- decor ---------- */
+.lichtjes { position: relative; height: 46px; margin: 0 -16px; }
+.lichtjes svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lampjes { position: absolute; inset: 0; display: flex; justify-content: space-around; padding: 0 6px; }
+.lampjes i { width: 12px; height: 18px; border-radius: 50%; margin-top: 14px; background: #FFD15C; color: #FFD15C; box-shadow: 0 0 10px 3px currentColor; animation: twinkel .8s infinite alternate; }
+.lampjes i:nth-child(4n+2) { background: #3FD27A; color: #3FD27A; animation-delay: .2s; margin-top: 22px; }
+.lampjes i:nth-child(4n+3) { background: #58B7FF; color: #58B7FF; animation-delay: .4s; }
+.lampjes i:nth-child(4n) { background: #FF8FA6; color: #FF8FA6; animation-delay: .6s; margin-top: 22px; }
+.slinger { display: block; width: calc(100% + 32px); margin: -14px -16px 0; height: auto; }
+.sneeuw { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; }
+.sneeuw i { position: absolute; top: -20px; width: 8px; height: 8px; border-radius: 50%; background: #fff; opacity: .85; animation: val 9s linear infinite; }
+.sneeuw.confetti i { width: 7px; height: 13px; border-radius: 2px; opacity: 1; }
+.wiebel { animation: wiebel 1.6s ease-in-out infinite alternate; }
+.dobber { animation: dobber 1s ease-in-out infinite alternate; }
+.klop { animation: klop .8s ease-in-out infinite alternate; }
+.kurk { transform-box: fill-box; animation: knal 2.4s ease-in infinite; }
+.groei { transform-origin: left; animation: groei 1.4s ease-out both; }
+.fles { width: 34px; height: 66px; flex: none; }
+@keyframes twinkel { from { opacity: 1; } to { opacity: .3; } }
+@keyframes val { from { transform: translateY(-20px) rotate(0); } to { transform: translateY(110vh) rotate(320deg); } }
+@keyframes wiebel { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+@keyframes dobber { from { transform: translateY(0); } to { transform: translateY(6px); } }
+@keyframes klop { from { transform: scale(1); } to { transform: scale(1.04); } }
+@keyframes knal { 0%, 55% { transform: translate(0,0); } 70% { transform: translate(9px,-28px) rotate(50deg); } 100% { transform: translate(0,0); } }
+@keyframes groei { from { transform: scaleX(0); } }
+@keyframes flits { from { background: var(--goud); } }
+@keyframes zwem { from { transform: translateX(-60%); } to { transform: translateX(60%); } }
+@keyframes plof { from { transform: scale(.4); opacity: 0; } }
+
+/* ---------- kaarten en knoppen ---------- */
+.kaart { background: var(--room); color: var(--groen); border: 3px solid var(--goud); border-radius: 16px; padding: 14px; }
+.kaart .kop, .kaart .sier { color: var(--bordeaux); }
+.groenkaart { background: var(--groen); border: 2px solid var(--goud); border-radius: 14px; padding: 12px 14px; }
+.knop { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; padding: 8px 18px; border: 0; border-radius: 26px; background: var(--goud); color: var(--donker); font-weight: 800; font-size: 17px; text-align: center; }
+.knop.stil { background: transparent; color: var(--tekst); border: 2px solid var(--goud); }
+.kaart .knop.stil { color: var(--groen); border-color: var(--groen); }
+.knop:disabled { opacity: .6; }
+.link { background: none; border: 0; padding: 12px 4px; color: var(--goud); font-weight: 700; font-size: 14px; text-decoration: underline; }
+.kaart .link { color: var(--bordeaux); }
+.demo { background: #58B7FF; color: #06203A; font-weight: 800; font-size: 13px; text-align: center; padding: 6px 10px; border-radius: 0 0 10px 10px; margin: 0 -16px 16px; }
+
+/* ---------- start ---------- */
+.banier { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.banier .kop { text-align: center; line-height: 1.3; }
+.namen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.naamknop { min-height: 58px; border-radius: 14px; background: var(--room); color: var(--groen); border: 3px solid var(--goud); font-weight: 800; font-size: 18px; }
+.naamknop:disabled { background: var(--rood-d); color: #F3D2BF; border: 3px dashed #B8474F; font-size: 15px; cursor: default; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.naamknop:disabled b { text-decoration: line-through; }
+.naamknop:disabled span { font-size: 12px; font-weight: 400; }
+.aftel { font-weight: 800; font-size: 15px; text-align: center; font-variant-numeric: tabular-nums; }
+.slot { display: flex; gap: 12px; align-items: center; }
+.slot svg { width: 28px; height: 28px; flex: none; }
+
+/* ---------- rangschikken ---------- */
+.lijst { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.rij { position: relative; display: flex; align-items: stretch; gap: 8px; background: var(--room); color: var(--groen); border: 3px solid var(--room); border-radius: 14px; padding: 6px 4px 6px 8px; }
+.rij.top5 { border-color: var(--goud); }
+.rij.grens { margin-top: 46px; }
+.rij.grens::before { content: 'VANAF HIER: 0 PUNTEN, ENKEL NOG VOOR DE EER'; position: absolute; left: -3px; right: -3px; top: -44px; padding-top: 10px; border-top: 2px dashed var(--goud); color: var(--tekst); font-weight: 800; font-size: 12px; letter-spacing: 1px; text-align: center; }
+.rij.sleept { z-index: 3; box-shadow: 0 10px 24px rgba(0,0,0,.55); transform: scale(1.03) rotate(-1deg); border-color: #58B7FF; }
+.rij.flits { animation: flits .7s ease-out; }
+.nr { align-self: center; width: 40px; height: 40px; flex: none; border-radius: 50%; border: 0; padding: 0; background: var(--groen); color: var(--tekst); font-weight: 800; font-size: 16px; }
+.rij.top5 .nr { background: var(--goud); color: var(--donker); }
+.tekst { flex: 1; min-width: 0; align-self: center; display: flex; flex-direction: column; gap: 2px; }
+.tekst .naam { font-weight: 700; font-size: 15px; line-height: 1.25; }
+.tekst .sub { font-size: 12px; font-weight: 700; color: var(--bordeaux); }
+.pijlen { display: flex; flex-direction: column; gap: 4px; flex: none; justify-content: center; }
+.pijlen button { width: 44px; height: 36px; border-radius: 10px; border: 2px solid var(--groen); background: #fff; color: var(--groen); padding: 0; display: flex; align-items: center; justify-content: center; }
+.pijlen svg, .greep svg { width: 20px; height: 20px; }
+.greep { flex: none; width: 36px; border: 0; background: transparent; color: var(--bordeaux); padding: 0; display: flex; align-items: center; justify-content: center; touch-action: none; cursor: grab; }
+body.bezig-slepen { user-select: none; -webkit-user-select: none; }
+.voet { position: sticky; bottom: 0; z-index: 4; margin: 16px -16px -28px; padding: 10px 16px calc(14px + env(safe-area-inset-bottom)); background: var(--groen); border-top: 3px solid var(--goud); display: flex; flex-direction: column; gap: 8px; }
+
+/* ---------- modal ---------- */
+.modal { position: fixed; inset: 0; z-index: 20; background: rgba(30,2,5,.8); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.modal .kaart { width: 100%; max-width: 400px; max-height: 90vh; overflow: auto; display: flex; flex-direction: column; gap: 14px; animation: plof .25s ease-out; }
+.modal h2 { color: var(--bordeaux); text-align: center; }
+.plaatsen { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.plaatsen button { min-height: 44px; border-radius: 10px; border: 2px solid var(--groen); background: #fff; color: var(--groen); font-weight: 800; font-size: 15px; padding: 0; }
+.plaatsen button.punt { background: var(--goud); border-color: var(--goud); color: var(--donker); }
+.vis { display: block; width: 120px; height: 60px; margin: 0 auto; animation: zwem 1.6s ease-in-out infinite alternate; }
+.visroep { font-size: 40px; text-align: center; }
+.aftelgetal { font-family: 'Mountains of Christmas', cursive; font-size: 140px; color: var(--goud); line-height: 1; animation: plof .5s ease-out; }
+.aftelscherm { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+
+/* ---------- geluid, voorspelling, weetjes ---------- */
+.geluidknop { position: fixed; top: 8px; right: 8px; z-index: 12; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--goud); background: var(--groen); color: var(--goud); padding: 0; display: flex; align-items: center; justify-content: center; }
+.geluidknop svg { width: 22px; height: 22px; }
+.gok { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.dieet { display: flex; flex-direction: column; gap: 8px; font-size: 17px; }
+.dieet textarea { width: 100%; border-radius: 14px; border: 3px solid var(--goud); background: var(--room); color: var(--groen); font: inherit; font-size: 16px; padding: 12px; resize: vertical; }
+.dieet textarea::placeholder { color: #5C6B60; }
+.gok select { width: 100%; min-height: 48px; border-radius: 12px; border: 2px solid var(--groen); background: #fff; color: var(--groen); font: inherit; font-weight: 700; padding: 0 10px; }
+.feit { display: flex; align-items: baseline; gap: 8px; font-size: 14px; }
+.feit b { width: 72px; flex: none; }
+.feit span { flex: 1; min-width: 0; line-height: 1.2; }
+.feit em { font-style: normal; font-weight: 800; font-size: 13px; white-space: nowrap; }
+.feit em.raak { background: var(--goud); color: var(--donker); border-radius: 10px; padding: 2px 8px; }
+
+/* ---------- bedankt en uitslag ---------- */
+.kluis { align-self: center; width: 88px; height: 88px; border-radius: 50%; background: var(--goud); border: 4px solid var(--room); display: flex; align-items: center; justify-content: center; }
+.kluis svg { width: 44px; height: 44px; }
+.toprij { display: flex; align-items: center; gap: 10px; }
+.pt { width: 46px; flex: none; text-align: center; font-weight: 800; font-size: 13px; background: var(--goud); color: var(--donker); border-radius: 10px; padding: 3px 0; }
+.toprij span:last-child { flex: 1; min-width: 0; font-size: 14px; font-weight: 700; line-height: 1.25; }
+.balk { height: 12px; border-radius: 6px; background: #06281A; overflow: hidden; }
+.balk div { height: 100%; background: var(--goud); }
+.winnaar { display: flex; align-items: center; gap: 10px; border-width: 4px; border-radius: 18px; }
+.winnaar .in { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.winnaar .sier { font-size: 27px; line-height: 1.05; }
+.kroon { width: 54px; height: 36px; }
+.stand { display: flex; flex-direction: column; gap: 5px; }
+.stand .lijn { display: flex; align-items: baseline; gap: 8px; font-size: 14px; }
+.stand .lijn b:first-child { width: 18px; }
+.stand .lijn span { flex: 1; min-width: 0; font-weight: 700; line-height: 1.2; }
+.stand .spoor { height: 8px; border-radius: 4px; background: #E7D9B4; overflow: hidden; }
+.stand .spoor div { height: 100%; background: var(--groen); }
+#vuurwerk { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 15; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lampjes i, .wiebel, .dobber, .klop, .kurk, .groei, .vis, .rij.flits, .modal .kaart, .aftelgetal { animation: none; }
+  .sneeuw { display: none; }
+}
