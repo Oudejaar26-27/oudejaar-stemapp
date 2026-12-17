@@ -142,6 +142,12 @@ body.bezig-slepen { user-select: none; -webkit-user-select: none; }
 .winnaar .in { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
 .winnaar .sier { font-size: 27px; line-height: 1.05; }
 .kroon { width: 54px; height: 36px; }
+.winnaar.enig { padding: 20px 14px 22px; flex-wrap: wrap; justify-content: center; gap: 6px 40px; }
+.winnaar.enig .in { order: 3; flex: 0 0 100%; gap: 6px; }
+.winnaar.enig .sier { font-size: 34px; overflow-wrap: anywhere; }
+.winnaar.enig .kop { font-size: 14px; }
+.winnaar.enig .kroon { width: 84px; height: 56px; }
+.winnaar.enig .fles { width: 40px; height: 78px; }
 .stand { display: flex; flex-direction: column; gap: 5px; }
 .stand .lijn { display: flex; align-items: baseline; gap: 8px; font-size: 14px; }
 .stand .lijn b:first-child { width: 18px; }

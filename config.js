@@ -9,7 +9,7 @@ window.STEMAPP = {
   apiUrl: 'https://script.google.com/macros/s/AKfycbxLX1rVyneq9Tx0xb5hDOyFlaI6Uf_iyVbmPQh7KQHRCmLjNSJp0-S2PeIReCA9re44/exec',
 
   gasten: ['Evy', 'Lowie', 'Soraya', 'Meganck', 'Emelie', 'Kints'],
-  aantalWinnaars: 2,
+  aantalWinnaars: 1,
   punten: [5, 4, 3, 2, 1], // elke gast kiest een top 5: plaats 1 tot 5
 
   // De volgorde van de categorieën op het stemscherm.

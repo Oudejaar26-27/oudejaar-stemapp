@@ -612,8 +612,8 @@
     const max = Math.max(1, u[0].punten);
     const plek = (id) => u.findIndex((x) => x.id === id) + 1;
     const winnaars = u.slice(0, W).map((x, i) =>
-      '<div class="kaart winnaar">' + FLES + '<div class="in">' + KROON +
-      '<span class="kop">Winnaar ' + (i + 1) + ' met ' + puntTekst(x.punten) + '</span>' +
+      '<div class="kaart winnaar' + (W === 1 ? ' enig' : '') + '">' + FLES + '<div class="in">' + KROON +
+      '<span class="kop">' + (W === 1 ? 'De winnaar' : 'Winnaar ' + (i + 1)) + ' met ' + puntTekst(x.punten) + '</span>' +
       '<span class="sier">' + esc(naam(x.id)) + '</span>' +
       '<span class="klein">' + x.eerste + ' keer op plaats 1, ' + x.keren + ' keer in een top ' + T + '</span></div>' + FLES + '</div>').join('');
     const net = u.slice(W, W + 5).filter((x) => x.punten > 0).map((x, i) =>
